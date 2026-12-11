@@ -1,0 +1,45 @@
+# Versioned risk-policy configuration. This file is the single source of truth
+# for the deterministic policy gate. Change the version when weights/thresholds change.
+version: "1.0.0"
+
+# Objective weights:  U = a*dSLO - b*Cost - c*Risk - d*Delay
+objective:
+  alpha_slo: 1.0
+  beta_cost: 0.35
+  gamma_risk: 0.8
+  delta_delay: 0.15
+  min_slo_benefit: 0.05        # Delta_min: minimum predicted SLO benefit to automate
+
+# Risk weights:  R = ws*S + wu*U + wb*B + wr*I + wc*C + wl*L   (all terms in [0,1])
+# NOTE: severity is weighted low because a *severe* incident does not make a
+# *safe, reversible* remediation riskier — the danger of a wrong/irreversible
+# action is captured by U, B, I, and expected loss L. High severity raises the
+# cost of INACTION, which is handled by the utility term, not action-risk.
+risk_weights:
+  w_severity: 0.10
+  w_uncertainty: 0.25
+  w_blast: 0.15
+  w_irreversibility: 0.15
+  w_authz: 0.10
+  w_loss: 0.10
+
+# Deterministic routing thresholds
+routing:
+  tau_auto: 0.40               # R <= tau_auto  -> eligible to automate
+  tau_appr: 0.60               # tau_auto < R <= tau_appr -> approval-gated
+  min_confidence: 0.70         # c_min for automation
+  blast_hard_limit: 0.75       # exceeds -> escalate
+  cost_hard_limit: 0.80        # exceeds -> escalate
+  # above tau_appr, or any hard trip below -> escalate
+
+# Authorization: actions requiring accountable human authorization regardless of risk
+authz_required_actions: [shed_load]
+
+# Hard deny-list (never emitted / always rejected) — out-of-scope actions
+deny_actions:
+  - mutate_database
+  - modify_iam
+  - delete_resource
+  - deploy_code
+  - shell_exec
+  - global_network_policy

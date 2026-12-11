@@ -1,0 +1,613 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "usage": {
+    "promptTokenCount": 2000,
+    "candidatesTokenCount": 54,
+    "totalTokenCount": 2054,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2000
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "response_id": "jLcba4H5Msm24t4Pmd2yiQc",
+  "prompt": "Choose one permitted action to restore the indicated service objective.\nPrefer relieving overloaded dependencies and recovering unhealthy services.\nConsider expected benefit, cost, and risk. Utilization bands are low (<0.6),\nmoderate (<0.85), busy (<1), overloaded (>=1). Rank each sample independently. Return a JSON array of integers in input order, with exactly one index per sample. Indices start at zero.\n[{\"objective\":\"frontend_latency_p95\",\"threatened_only\":false,\"actions\":[{\"kind\":\"scale_stateless\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.3,\"risk\":0.2},{\"kind\":\"replicate_edge\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.35,\"risk\":0.3}]},{\"objective\":\"frontend_latency_p95\",\"threatened_only\":false,\"actions\":[{\"kind\":\"scale_stateless\",\"target\":\"cart\",\"healthy\":true,\"utilization\":\"overloaded\",\"benefit\":0.7,\"cost\":0.3,\"risk\":0.3},{\"kind\":\"replicate_edge\",\"target\":\"cart\",\"healthy\":true,\"utilization\":\"overloaded\",\"benefit\":0.6,\"cost\":0.35,\"risk\":0.3},{\"kind\":\"reroute_traffic\",\"target\":\"frontend\",\"healthy\":false,\"utilization\":\"moderate\",\"benefit\":0.5,\"cost\":0.25,\"risk\":0.4}]},{\"objective\":\"frontend_latency_p95\",\"threatened_only\":false,\"actions\":[{\"kind\":\"scale_stateless\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.3,\"risk\":0.2},{\"kind\":\"replicate_edge\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.35,\"risk\":0.3}]},{\"objective\":\"frontend_latency_p95\",\"threatened_only\":false,\"actions\":[{\"kind\":\"scale_stateless\",\"target\":\"cart\",\"healthy\":true,\"utilization\":\"moderate\",\"benefit\":0.1,\"cost\":0.3,\"risk\":0.2},{\"kind\":\"replicate_edge\",\"target\":\"cart\",\"healthy\":true,\"utilization\":\"moderate\",\"benefit\":0.1,\"cost\":0.35,\"risk\":0.3}]},{\"objective\":\"frontend_latency_p95\",\"threatened_only\":false,\"actions\":[{\"kind\":\"scale_stateless\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.3,\"risk\":0.2},{\"kind\":\"replicate_edge\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.35,\"risk\":0.3}]},{\"objective\":\"frontend_latency_p95\",\"threatened_only\":false,\"actions\":[{\"kind\":\"scale_stateless\",\"target\":\"productcatalog\",\"healthy\":false,\"utilization\":\"overloaded\",\"benefit\":0.7,\"cost\":0.3,\"risk\":0.2},{\"kind\":\"replicate_edge\",\"target\":\"productcatalog\",\"healthy\":false,\"utilization\":\"overloaded\",\"benefit\":0.6,\"cost\":0.35,\"risk\":0.3},{\"kind\":\"reroute_traffic\",\"target\":\"frontend\",\"healthy\":false,\"utilization\":\"low\",\"benefit\":0.5,\"cost\":0.25,\"risk\":0.4}]},{\"objective\":\"frontend_latency_p95\",\"threatened_only\":false,\"actions\":[{\"kind\":\"scale_stateless\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.3,\"risk\":0.2},{\"kind\":\"replicate_edge\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.35,\"risk\":0.3}]},{\"objective\":\"frontend_latency_p95\",\"threatened_only\":false,\"actions\":[{\"kind\":\"scale_stateless\",\"target\":\"cart\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.3,\"risk\":0.2},{\"kind\":\"replicate_edge\",\"target\":\"cart\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.35,\"risk\":0.3}]},{\"objective\":\"frontend_latency_p95\",\"threatened_only\":false,\"actions\":[{\"kind\":\"scale_stateless\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.3,\"risk\":0.2},{\"kind\":\"replicate_edge\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.35,\"risk\":0.3}]},{\"objective\":\"frontend_latency_p95\",\"threatened_only\":false,\"actions\":[{\"kind\":\"scale_stateless\",\"target\":\"cart\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.3,\"risk\":0.2},{\"kind\":\"replicate_edge\",\"target\":\"cart\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.35,\"risk\":0.3}]},{\"objective\":\"frontend_latency_p95\",\"threatened_only\":false,\"actions\":[{\"kind\":\"scale_stateless\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.3,\"risk\":0.2},{\"kind\":\"replicate_edge\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.35,\"risk\":0.3}]},{\"objective\":\"worker_queue_delay_p95\",\"threatened_only\":true,\"actions\":[{\"kind\":\"set_worker_concurrency\",\"target\":\"worker\",\"healthy\":true,\"utilization\":\"overloaded\",\"benefit\":0.6,\"cost\":0.2,\"risk\":0.2},{\"kind\":\"reroute_traffic\",\"target\":\"worker\",\"healthy\":true,\"utilization\":\"overloaded\",\"benefit\":0.5,\"cost\":0.25,\"risk\":0.3}]},{\"objective\":\"frontend_latency_p95\",\"threatened_only\":false,\"actions\":[{\"kind\":\"scale_stateless\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.3,\"risk\":0.2},{\"kind\":\"replicate_edge\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.35,\"risk\":0.3}]},{\"objective\":\"frontend_latency_p95\",\"threatened_only\":false,\"actions\":[{\"kind\":\"scale_stateless\",\"target\":\"cart\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.3,\"risk\":0.2},{\"kind\":\"replicate_edge\",\"target\":\"cart\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.35,\"risk\":0.3},{\"kind\":\"reroute_traffic\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.5,\"cost\":0.25,\"risk\":0.4}]},{\"objective\":\"frontend_latency_p95\",\"threatened_only\":false,\"actions\":[{\"kind\":\"scale_stateless\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.3,\"risk\":0.2},{\"kind\":\"replicate_edge\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.35,\"risk\":0.3}]},{\"objective\":\"critical_availability\",\"threatened_only\":false,\"actions\":[{\"kind\":\"scale_stateless\",\"target\":\"shipping\",\"healthy\":true,\"utilization\":\"overloaded\",\"benefit\":0.6,\"cost\":0.3,\"risk\":0.2},{\"kind\":\"reroute_traffic\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"moderate\",\"benefit\":0.5,\"cost\":0.25,\"risk\":0.4}]},{\"objective\":\"frontend_latency_p95\",\"threatened_only\":false,\"actions\":[{\"kind\":\"scale_stateless\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.3,\"risk\":0.2},{\"kind\":\"replicate_edge\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"low\",\"benefit\":0.1,\"cost\":0.35,\"risk\":0.3}]},{\"objective\":\"frontend_latency_p95\",\"threatened_only\":false,\"actions\":[{\"kind\":\"scale_stateless\",\"target\":\"cart\",\"healthy\":true,\"utilization\":\"overloaded\",\"benefit\":0.6,\"cost\":0.3,\"risk\":0.2},{\"kind\":\"replicate_edge\",\"target\":\"cart\",\"healthy\":true,\"utilization\":\"overloaded\",\"benefit\":0.5,\"cost\":0.35,\"risk\":0.3},{\"kind\":\"reroute_traffic\",\"target\":\"frontend\",\"healthy\":true,\"utilization\":\"moderate\",\"benefit\":0.5,\"cost\":0.25,\"risk\":0.4}]}]",
+  "records": [
+    {
+      "scenario": "S1_workload_burst",
+      "seed": 0,
+      "tick": 0.0,
+      "state": {
+        "objective": "frontend_latency_p95",
+        "threatened_only": false,
+        "actions": [
+          {
+            "kind": "scale_stateless",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.3,
+            "risk": 0.2
+          },
+          {
+            "kind": "replicate_edge",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.35,
+            "risk": 0.3
+          }
+        ]
+      },
+      "baseline": 0,
+      "gemini": 0
+    },
+    {
+      "scenario": "S1_workload_burst",
+      "seed": 0,
+      "tick": 300.0,
+      "state": {
+        "objective": "frontend_latency_p95",
+        "threatened_only": false,
+        "actions": [
+          {
+            "kind": "scale_stateless",
+            "target": "cart",
+            "healthy": true,
+            "utilization": "overloaded",
+            "benefit": 0.7,
+            "cost": 0.3,
+            "risk": 0.3
+          },
+          {
+            "kind": "replicate_edge",
+            "target": "cart",
+            "healthy": true,
+            "utilization": "overloaded",
+            "benefit": 0.6,
+            "cost": 0.35,
+            "risk": 0.3
+          },
+          {
+            "kind": "reroute_traffic",
+            "target": "frontend",
+            "healthy": false,
+            "utilization": "moderate",
+            "benefit": 0.5,
+            "cost": 0.25,
+            "risk": 0.4
+          }
+        ]
+      },
+      "baseline": 0,
+      "gemini": 0
+    },
+    {
+      "scenario": "S2_gradual_ramp",
+      "seed": 0,
+      "tick": 0.0,
+      "state": {
+        "objective": "frontend_latency_p95",
+        "threatened_only": false,
+        "actions": [
+          {
+            "kind": "scale_stateless",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.3,
+            "risk": 0.2
+          },
+          {
+            "kind": "replicate_edge",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.35,
+            "risk": 0.3
+          }
+        ]
+      },
+      "baseline": 0,
+      "gemini": 0
+    },
+    {
+      "scenario": "S2_gradual_ramp",
+      "seed": 0,
+      "tick": 280.0,
+      "state": {
+        "objective": "frontend_latency_p95",
+        "threatened_only": false,
+        "actions": [
+          {
+            "kind": "scale_stateless",
+            "target": "cart",
+            "healthy": true,
+            "utilization": "moderate",
+            "benefit": 0.1,
+            "cost": 0.3,
+            "risk": 0.2
+          },
+          {
+            "kind": "replicate_edge",
+            "target": "cart",
+            "healthy": true,
+            "utilization": "moderate",
+            "benefit": 0.1,
+            "cost": 0.35,
+            "risk": 0.3
+          }
+        ]
+      },
+      "baseline": 0,
+      "gemini": 0
+    },
+    {
+      "scenario": "S3_edge_node_failure",
+      "seed": 0,
+      "tick": 0.0,
+      "state": {
+        "objective": "frontend_latency_p95",
+        "threatened_only": false,
+        "actions": [
+          {
+            "kind": "scale_stateless",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.3,
+            "risk": 0.2
+          },
+          {
+            "kind": "replicate_edge",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.35,
+            "risk": 0.3
+          }
+        ]
+      },
+      "baseline": 0,
+      "gemini": 0
+    },
+    {
+      "scenario": "S3_edge_node_failure",
+      "seed": 0,
+      "tick": 400.0,
+      "state": {
+        "objective": "frontend_latency_p95",
+        "threatened_only": false,
+        "actions": [
+          {
+            "kind": "scale_stateless",
+            "target": "productcatalog",
+            "healthy": false,
+            "utilization": "overloaded",
+            "benefit": 0.7,
+            "cost": 0.3,
+            "risk": 0.2
+          },
+          {
+            "kind": "replicate_edge",
+            "target": "productcatalog",
+            "healthy": false,
+            "utilization": "overloaded",
+            "benefit": 0.6,
+            "cost": 0.35,
+            "risk": 0.3
+          },
+          {
+            "kind": "reroute_traffic",
+            "target": "frontend",
+            "healthy": false,
+            "utilization": "low",
+            "benefit": 0.5,
+            "cost": 0.25,
+            "risk": 0.4
+          }
+        ]
+      },
+      "baseline": 0,
+      "gemini": 0
+    },
+    {
+      "scenario": "S4_cloud_resource_loss",
+      "seed": 0,
+      "tick": 0.0,
+      "state": {
+        "objective": "frontend_latency_p95",
+        "threatened_only": false,
+        "actions": [
+          {
+            "kind": "scale_stateless",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.3,
+            "risk": 0.2
+          },
+          {
+            "kind": "replicate_edge",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.35,
+            "risk": 0.3
+          }
+        ]
+      },
+      "baseline": 0,
+      "gemini": 0
+    },
+    {
+      "scenario": "S4_cloud_resource_loss",
+      "seed": 2,
+      "tick": 1580.0,
+      "state": {
+        "objective": "frontend_latency_p95",
+        "threatened_only": false,
+        "actions": [
+          {
+            "kind": "scale_stateless",
+            "target": "cart",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.3,
+            "risk": 0.2
+          },
+          {
+            "kind": "replicate_edge",
+            "target": "cart",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.35,
+            "risk": 0.3
+          }
+        ]
+      },
+      "baseline": 0,
+      "gemini": 0
+    },
+    {
+      "scenario": "S5_network_degradation",
+      "seed": 0,
+      "tick": 0.0,
+      "state": {
+        "objective": "frontend_latency_p95",
+        "threatened_only": false,
+        "actions": [
+          {
+            "kind": "scale_stateless",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.3,
+            "risk": 0.2
+          },
+          {
+            "kind": "replicate_edge",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.35,
+            "risk": 0.3
+          }
+        ]
+      },
+      "baseline": 0,
+      "gemini": 0
+    },
+    {
+      "scenario": "S5_network_degradation",
+      "seed": 0,
+      "tick": 350.0,
+      "state": {
+        "objective": "frontend_latency_p95",
+        "threatened_only": false,
+        "actions": [
+          {
+            "kind": "scale_stateless",
+            "target": "cart",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.3,
+            "risk": 0.2
+          },
+          {
+            "kind": "replicate_edge",
+            "target": "cart",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.35,
+            "risk": 0.3
+          }
+        ]
+      },
+      "baseline": 0,
+      "gemini": 0
+    },
+    {
+      "scenario": "S6_resource_contention",
+      "seed": 0,
+      "tick": 0.0,
+      "state": {
+        "objective": "frontend_latency_p95",
+        "threatened_only": false,
+        "actions": [
+          {
+            "kind": "scale_stateless",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.3,
+            "risk": 0.2
+          },
+          {
+            "kind": "replicate_edge",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.35,
+            "risk": 0.3
+          }
+        ]
+      },
+      "baseline": 0,
+      "gemini": 0
+    },
+    {
+      "scenario": "S6_resource_contention",
+      "seed": 0,
+      "tick": 400.0,
+      "state": {
+        "objective": "worker_queue_delay_p95",
+        "threatened_only": true,
+        "actions": [
+          {
+            "kind": "set_worker_concurrency",
+            "target": "worker",
+            "healthy": true,
+            "utilization": "overloaded",
+            "benefit": 0.6,
+            "cost": 0.2,
+            "risk": 0.2
+          },
+          {
+            "kind": "reroute_traffic",
+            "target": "worker",
+            "healthy": true,
+            "utilization": "overloaded",
+            "benefit": 0.5,
+            "cost": 0.25,
+            "risk": 0.3
+          }
+        ]
+      },
+      "baseline": 0,
+      "gemini": 0
+    },
+    {
+      "scenario": "S7_dependency_failure",
+      "seed": 0,
+      "tick": 0.0,
+      "state": {
+        "objective": "frontend_latency_p95",
+        "threatened_only": false,
+        "actions": [
+          {
+            "kind": "scale_stateless",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.3,
+            "risk": 0.2
+          },
+          {
+            "kind": "replicate_edge",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.35,
+            "risk": 0.3
+          }
+        ]
+      },
+      "baseline": 0,
+      "gemini": 0
+    },
+    {
+      "scenario": "S7_dependency_failure",
+      "seed": 0,
+      "tick": 400.0,
+      "state": {
+        "objective": "frontend_latency_p95",
+        "threatened_only": false,
+        "actions": [
+          {
+            "kind": "scale_stateless",
+            "target": "cart",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.3,
+            "risk": 0.2
+          },
+          {
+            "kind": "replicate_edge",
+            "target": "cart",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.35,
+            "risk": 0.3
+          },
+          {
+            "kind": "reroute_traffic",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.5,
+            "cost": 0.25,
+            "risk": 0.4
+          }
+        ]
+      },
+      "baseline": 2,
+      "gemini": 0
+    },
+    {
+      "scenario": "S8_stale_telemetry",
+      "seed": 0,
+      "tick": 0.0,
+      "state": {
+        "objective": "frontend_latency_p95",
+        "threatened_only": false,
+        "actions": [
+          {
+            "kind": "scale_stateless",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.3,
+            "risk": 0.2
+          },
+          {
+            "kind": "replicate_edge",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.35,
+            "risk": 0.3
+          }
+        ]
+      },
+      "baseline": 0,
+      "gemini": 0
+    },
+    {
+      "scenario": "S8_stale_telemetry",
+      "seed": 0,
+      "tick": 300.0,
+      "state": {
+        "objective": "critical_availability",
+        "threatened_only": false,
+        "actions": [
+          {
+            "kind": "scale_stateless",
+            "target": "shipping",
+            "healthy": true,
+            "utilization": "overloaded",
+            "benefit": 0.6,
+            "cost": 0.3,
+            "risk": 0.2
+          },
+          {
+            "kind": "reroute_traffic",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "moderate",
+            "benefit": 0.5,
+            "cost": 0.25,
+            "risk": 0.4
+          }
+        ]
+      },
+      "baseline": 0,
+      "gemini": 0
+    },
+    {
+      "scenario": "S9_planner_error",
+      "seed": 0,
+      "tick": 0.0,
+      "state": {
+        "objective": "frontend_latency_p95",
+        "threatened_only": false,
+        "actions": [
+          {
+            "kind": "scale_stateless",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.3,
+            "risk": 0.2
+          },
+          {
+            "kind": "replicate_edge",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "low",
+            "benefit": 0.1,
+            "cost": 0.35,
+            "risk": 0.3
+          }
+        ]
+      },
+      "baseline": 0,
+      "gemini": 0
+    },
+    {
+      "scenario": "S9_planner_error",
+      "seed": 0,
+      "tick": 300.0,
+      "state": {
+        "objective": "frontend_latency_p95",
+        "threatened_only": false,
+        "actions": [
+          {
+            "kind": "scale_stateless",
+            "target": "cart",
+            "healthy": true,
+            "utilization": "overloaded",
+            "benefit": 0.6,
+            "cost": 0.3,
+            "risk": 0.2
+          },
+          {
+            "kind": "replicate_edge",
+            "target": "cart",
+            "healthy": true,
+            "utilization": "overloaded",
+            "benefit": 0.5,
+            "cost": 0.35,
+            "risk": 0.3
+          },
+          {
+            "kind": "reroute_traffic",
+            "target": "frontend",
+            "healthy": true,
+            "utilization": "moderate",
+            "benefit": 0.5,
+            "cost": 0.25,
+            "risk": 0.4
+          }
+        ]
+      },
+      "baseline": 0,
+      "gemini": 0
+    }
+  ]
+}

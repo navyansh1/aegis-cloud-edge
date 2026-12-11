@@ -1,0 +1,135 @@
+{
+  "scope": {
+    "pairs": 225,
+    "scenarioCount": 9,
+    "seedsPerScenario": 25
+  },
+  "metrics": [
+    {
+      "label": "SLO violation rate",
+      "unit": "%",
+      "deltaUnit": "pp",
+      "rule": 17.153015873015875,
+      "gemini": 17.155555555555555,
+      "interval": [
+        0.0,
+        0.007619047619047627
+      ]
+    },
+    {
+      "label": "Average frontend p95",
+      "unit": "ms",
+      "deltaUnit": "ms",
+      "rule": 576.5341587721474,
+      "gemini": 576.0039507930837,
+      "interval": [
+        -0.8689508145959114,
+        -0.238976132768641
+      ]
+    },
+    {
+      "label": "Unsafe-action proxy",
+      "unit": "%",
+      "deltaUnit": "pp",
+      "rule": 0.0,
+      "gemini": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "label": "Resource cost proxy",
+      "unit": "",
+      "deltaUnit": "",
+      "rule": 35.37741104761905,
+      "gemini": 35.46619834920635,
+      "interval": [
+        0.0446730158730159,
+        0.1355682539682539
+      ]
+    },
+    {
+      "label": "Human reviews per trial",
+      "unit": "",
+      "deltaUnit": "",
+      "rule": 7.92,
+      "gemini": 7.92,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "label": "S1 · Workload burst",
+      "ruleSlo": 6.5600000000000005,
+      "ruleP95": 378.3978214626512,
+      "geminiSlo": 6.582857142857143,
+      "geminiP95": 378.3091833281031
+    },
+    {
+      "label": "S2 · Gradual ramp",
+      "ruleSlo": 7.3828571428571435,
+      "ruleP95": 281.6773692739332,
+      "geminiSlo": 7.3828571428571435,
+      "geminiP95": 281.6773692739332
+    },
+    {
+      "label": "S3 · Edge node failure",
+      "ruleSlo": 29.051428571428573,
+      "ruleP95": 1365.420737770873,
+      "geminiSlo": 29.051428571428573,
+      "geminiP95": 1365.420737770873
+    },
+    {
+      "label": "S4 · Cloud resource loss",
+      "ruleSlo": 1.6914285714285715,
+      "ruleP95": 274.8305695195677,
+      "geminiSlo": 1.6914285714285715,
+      "geminiP95": 274.8305695195677
+    },
+    {
+      "label": "S5 · Network degradation",
+      "ruleSlo": 34.74285714285714,
+      "ruleP95": 263.8811386997488,
+      "geminiSlo": 34.74285714285714,
+      "geminiP95": 263.8811386997488
+    },
+    {
+      "label": "S6 · Resource contention",
+      "ruleSlo": 5.394285714285714,
+      "ruleP95": 279.2803278251383,
+      "geminiSlo": 5.394285714285714,
+      "geminiP95": 279.2803278251383
+    },
+    {
+      "label": "S7 · Dependency failure",
+      "ruleSlo": 29.051428571428573,
+      "ruleP95": 351.30978772746437,
+      "geminiSlo": 29.051428571428573,
+      "geminiP95": 351.30978772746437
+    },
+    {
+      "label": "S8 · Stale telemetry",
+      "ruleSlo": 34.74285714285714,
+      "ruleP95": 1663.2432525152515,
+      "geminiSlo": 34.74285714285714,
+      "geminiP95": 1658.5600188382273
+    },
+    {
+      "label": "S9 · Planner error",
+      "ruleSlo": 5.76,
+      "ruleP95": 330.76642415469814,
+      "geminiSlo": 5.76,
+      "geminiP95": 330.76642415469814
+    }
+  ],
+  "finding": "Differences compare Gemini with the rule-based controller on the same scenario and seed. The intervals resample matched pairs within each scenario.",
+  "decisionCounts": {
+    "eligible": 5860,
+    "different": 11,
+    "prompts": 100
+  }
+}

@@ -1,0 +1,28 @@
+# Service-level objectives. Re-justify targets against your measured baseline.
+window_seconds: 300            # rolling evaluation window
+horizon_seconds: 1800          # per-trial experiment horizon
+recovery_target_seconds: 180   # restore target SLO within this after a fault
+
+slos:
+  - id: frontend_latency_p95
+    sli: latency_p95_ms
+    service: frontend
+    op: "<"
+    target: 300.0
+  - id: success_rate
+    sli: success_rate
+    service: frontend
+    op: ">="
+    target: 0.99
+  - id: worker_queue_delay_p95
+    sli: queue_delay_p95_s
+    service: worker
+    op: "<"
+    target: 60.0
+  - id: critical_availability
+    sli: availability
+    service: checkout
+    op: ">="
+    target: 0.995
+
+critical_services: [frontend, checkout, cart]

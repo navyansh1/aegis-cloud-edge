@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "instruction": "Choose one permitted action to restore the indicated service objective.\nPrefer relieving overloaded dependencies and recovering unhealthy services.\nConsider expected benefit, cost, and risk. Utilization bands are low (<0.6),\nmoderate (<0.85), busy (<1), overloaded (>=1). Return only the zero-based\ninteger index of your choice in the actions array.",
+    "state": {
+      "objective": "frontend_latency_p95",
+      "threatened_only": false,
+      "actions": [
+        {
+          "kind": "scale_stateless",
+          "target": "redis",
+          "healthy": true,
+          "utilization": "overloaded",
+          "benefit": 0.6,
+          "cost": 0.3,
+          "risk": 0.2
+        },
+        {
+          "kind": "reroute_traffic",
+          "target": "frontend",
+          "healthy": true,
+          "utilization": "moderate",
+          "benefit": 0.5,
+          "cost": 0.25,
+          "risk": 0.3
+        }
+      ]
+    }
+  },
+  "response": {
+    "index": 0,
+    "raw": "0",
+    "model": "gemini-3.1-flash-lite",
+    "usage": {
+      "completion_tokens": 1,
+      "prompt_tokens": 204,
+      "total_tokens": 205
+    },
+    "response_id": "Sroba9fnCoTH4t4P_KW42QI"
+  }
+}

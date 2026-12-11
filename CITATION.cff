@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this artifact, cite the associated AEGIS paper."
+title: "SLO-Aware Risk-Constrained Agentic Orchestration for Resilient Cloud-Edge Microservice Systems"
+authors:
+  - family-names: Chawla
+    given-names: Hardik
+  - family-names: Kothari
+    given-names: Navyansh
+repository-code: "https://github.com/navyansh1/aegis-cloud-edge"

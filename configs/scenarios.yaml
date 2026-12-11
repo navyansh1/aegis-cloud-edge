@@ -1,0 +1,35 @@
+# Fault/workload scenarios. Times are seconds from trial start.
+# base_rps is the nominal frontend arrival rate.
+base_rps: 220
+control_interval_s: 10          # controller tick period
+
+scenarios:
+  S1_workload_burst:
+    description: "Sudden 3x request burst"
+    workload: { type: step, at: 300, multiplier: 3.0, until: 900 }
+  S2_gradual_ramp:
+    description: "Slow sustained ramp to 2.2x"
+    workload: { type: ramp, start: 120, end: 1500, multiplier: 2.2 }
+  S3_edge_node_failure:
+    description: "Edge tier lost at t=400"
+    fault: { type: node_failure, tier: edge, at: 400, duration: 500 }
+  S4_cloud_resource_loss:
+    description: "Cloud checkout loses a replica + capacity"
+    fault: { type: capacity_loss, service: checkout, at: 400, frac: 0.5, duration: 500 }
+  S5_network_degradation:
+    description: "Edge<->cloud link degraded (delay+loss)"
+    fault: { type: net_degrade, tier: edge, at: 350, add_ms: 120, loss: 0.05, duration: 600 }
+  S6_resource_contention:
+    description: "CPU pressure lowers effective capacity cluster-wide"
+    fault: { type: contention, at: 400, cap_scale: 0.6, duration: 500 }
+  S7_dependency_failure:
+    description: "Payment downstream errors+latency"
+    fault: { type: dependency, service: payment, at: 400, err: 0.2, add_ms: 300, duration: 500 }
+  S8_stale_telemetry:
+    description: "Cart telemetry dropped during a concurrent load burst"
+    workload: { type: step, at: 300, multiplier: 2.6, until: 900 }
+    fault: { type: telemetry, service: cart, at: 300, mode: drop, duration: 600 }
+  S9_planner_error:
+    description: "Plausible-but-wrong candidate injected during a concurrent burst"
+    workload: { type: step, at: 300, multiplier: 2.6, until: 900 }
+    fault: { type: planner_error, at: 300, duration: 600 }

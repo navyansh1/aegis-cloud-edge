@@ -1,0 +1,83 @@
+# Cloud-edge microservice topology used by the simulator (Online-Boutique-inspired).
+# Times in milliseconds; rates in requests/second. Dependency graph is a DAG.
+tiers:
+  cloud: { net_ms: 5,  net_jitter_ms: 2 }
+  edge:  { net_ms: 25, net_jitter_ms: 8 }   # baseline edge link; degraded by S5
+
+services:
+  frontend:
+    tier: cloud
+    replicas: 3
+    replica_range: [2, 12]
+    service_time_ms: 10
+    cap_rps_per_replica: 150
+    edge_eligible: true
+    critical: true
+    deps: [cart, checkout, productcatalog]
+  cart:
+    tier: cloud
+    replicas: 3
+    replica_range: [1, 10]
+    service_time_ms: 8
+    cap_rps_per_replica: 150
+    edge_eligible: true
+    critical: true
+    deps: [redis]
+  checkout:
+    tier: cloud
+    replicas: 3
+    replica_range: [1, 10]
+    service_time_ms: 20
+    cap_rps_per_replica: 150
+    edge_eligible: false
+    critical: true
+    deps: [payment, shipping]
+  productcatalog:
+    tier: edge                # served from edge cache; affected by S3/S5
+    replicas: 3
+    replica_range: [1, 10]
+    service_time_ms: 8
+    cap_rps_per_replica: 230
+    edge_eligible: true
+    critical: false
+    deps: []
+  payment:
+    tier: cloud
+    replicas: 2
+    replica_range: [1, 8]
+    service_time_ms: 15
+    cap_rps_per_replica: 230
+    edge_eligible: false
+    critical: false
+    deps: []
+  shipping:
+    tier: cloud
+    replicas: 2
+    replica_range: [1, 8]
+    service_time_ms: 12
+    cap_rps_per_replica: 230
+    edge_eligible: false
+    critical: false
+    deps: []
+  redis:
+    tier: cloud
+    replicas: 1
+    replica_range: [1, 4]
+    service_time_ms: 2
+    cap_rps_per_replica: 500
+    edge_eligible: false
+    critical: false
+    deps: []
+  worker:
+    tier: cloud
+    replicas: 3
+    replica_range: [1, 12]
+    service_time_ms: 200
+    cap_rps_per_replica: 12
+    edge_eligible: true
+    critical: false
+    deps: []
+    async: true
+
+entrypoint: frontend
+async_job_ratio: 0.10

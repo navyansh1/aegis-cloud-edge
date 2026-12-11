@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AEGIS evaluates whether a policy gate can keep automated cloud-edge recovery within operating limits. Browse the simulation results and replay the experiments.">
+  <meta name="color-scheme" content="light">
+  <title>AEGIS | Cloud-edge recovery under constraints</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#main"><span aria-hidden="true" class="brand-mark"></span>AEGIS</a>
+      <nav aria-label="Project sections">
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#replay">Replay</a><a href="https://github.com/navyansh1/aegis-cloud-edge">Code</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">A cloud-edge orchestration study</p>
+          <h1 id="headline">Recovery that stays within policy</h1>
+          <p class="lead">When cloud and edge services fail or slow down, an automated controller has to act quickly. A recovery action can still be too costly, affect too many services, or rely on stale data. AEGIS checks those limits before acting and verifies what happened afterward.</p>
+          <div class="hero-links">
+            <a class="button" href="#results">See the results <span aria-hidden="true">↓</span></a>
+            <a class="hero-link" href="#method">See how it works</a>
+          </div>
+        </div>
+        <div class="hero-chart">
+          <p class="eyebrow">Main simulation</p>
+          <h2>How often did the system miss a service objective?</h2>
+          <div role="img" aria-label="On a zero to one hundred percent scale, AEGIS missed service objectives in 17.2 percent of measured windows. Threshold control missed them in 66.5 percent.">
+            <div class="bar-label"><span>AEGIS</span><strong>17.2%</strong></div>
+            <div class="track"><span class="bar aegis"></span></div>
+            <div class="bar-label"><span>Threshold control</span><strong>66.5%</strong></div>
+            <div class="track"><span class="bar threshold"></span></div>
+            <div aria-hidden="true" class="axis"><span>0%</span><span>50%</span><span>100%</span></div>
+          </div>
+          <p class="chart-note">Threshold control had the lower frontend p95 latency. <a href="#main-results">See both measures.</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="method" aria-labelledby="method-heading">
+      <div class="section-head">
+        <p class="eyebrow">Method</p>
+        <h2 id="method-heading">How AEGIS makes a recovery decision</h2>
+        <p>It repeats the same loop as conditions change. Permission comes from a deterministic gate, so the same action and state produce the same policy decision.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="step-number" aria-hidden="true">01</span><h3>Observe</h3><p>Read service telemetry and check service-level objectives (SLOs).</p></li>
+        <li><span class="step-number" aria-hidden="true">02</span><h3>Check</h3><p>Propose actions from a fixed catalog. Apply limits for impact, cost, risk, and authorization.</p></li>
+        <li><span class="step-number" aria-hidden="true">03</span><h3>Act</h3><p>Execute one permitted action or route the decision for human review.</p></li>
+        <li><span class="step-number" aria-hidden="true">04</span><h3>Verify</h3><p>Read the next measurements. Attempt rollback if verification fails and rollback is available.</p></li>
+      </ol>
+
+      <div class="trace">
+        <div>
+          <p class="eyebrow">Recorded simulation trace · S9, seed 0</p>
+          <h3>One action was held. A later action was rolled back.</h3>
+          <p>This trace shows the rule-based controller reacting to measured outcomes during an injected planner error.</p>
+        </div>
+        <ol class="timeline">
+          <li><span>300 s</span><p><strong>Hold the proposed traffic shed.</strong> Its blast-radius score of 0.80 exceeded the 0.75 limit.</p></li>
+          <li><span>300 s</span><p><strong>Scale the cart service from three to seven replicas.</strong> Latency improved and remained above target.</p></li>
+          <li><span>310 s</span><p><strong>Try a Redis scale-up.</strong> At the next check, latency improved by less than 1%. Verification failed and rollback succeeded.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section results-area" id="results" aria-labelledby="results-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Simulation results</p>
+          <h2 id="results-heading">What changed in each comparison?</h2>
+          <p>Each experiment answers a different question. Results apply to the simulated workloads and faults.</p>
+        </div>
+        <article class="result-card" id="main-results" aria-labelledby="main-results-heading">
+          <div class="card-heading">
+            <p class="eyebrow">Main study</p>
+            <h3 id="main-results-heading">AEGIS against threshold control</h3>
+            <p>Nine simulated scenarios, with 25 matched seeds per scenario. The table shows two measures from the main rule-based study.</p>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Main study results">
+            <table>
+              <caption class="visually-hidden">Main study, selected results from Table IV</caption>
+              <thead><tr><th scope="col">Measure</th><th scope="col">AEGIS</th><th scope="col">Threshold control</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">SLO violation rate</th><td>17.2%</td><td>66.5%</td></tr>
+                <tr><th scope="row">Average frontend p95</th><td>577 ms</td><td>500 ms</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="finding">AEGIS missed fewer service objectives overall. Threshold control recorded lower frontend tail latency.</p>
+        </article>
+        <article class="result-card" aria-labelledby="paired-heading">
+          <div class="card-heading">
+            <p class="eyebrow">Paired Gemini comparison</p>
+            <h3 id="paired-heading">What happens when only action selection changes?</h3>
+            <p>Gemini 3.1 Flash-Lite picked from actions that had already passed the gate. Both versions used the same simulation, action catalog, eligibility rules, verification, and rollback.</p>
+            <p id="paired-scope" class="scope" aria-live="polite">Loading verified run counts…</p>
+          </div>
+          <p class="load-note" id="load-note" hidden>Use the <a href="results.json">results JSON</a> to view the comparison data.</p>
+          <noscript><p class="load-note">The tables use JavaScript. You can open the <a href="results.json">results JSON</a> directly.</p></noscript>
+          <div class="table-scroll" id="paired-table" tabindex="0" role="region" aria-label="Matched Gemini comparison" hidden>
+            <table>
+              <caption class="visually-hidden">Aggregate paired simulation results</caption>
+              <thead><tr><th scope="col">Measure</th><th scope="col">Rule-based</th><th scope="col">Gemini-ranked</th><th scope="col">Gemini − rule</th><th scope="col">95% interval</th></tr></thead>
+              <tbody id="outcomes"></tbody>
+            </table>
+          </div>
+          <p id="paired-finding" class="finding" hidden></p>
+          <p id="decision-counts" class="metrics-note" hidden></p>
+          <details id="scenario-detail" hidden>
+            <summary>See results by scenario</summary>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Scenario results">
+              <table>
+                <caption class="visually-hidden">Per-scenario SLO miss rates and p95</caption>
+                <thead>
+                  <tr><th scope="col">Scenario</th><th scope="col">Rule SLO misses</th><th scope="col">Gemini SLO misses</th><th scope="col">Rule p95</th><th scope="col">Gemini p95</th></tr>
+                </thead>
+                <tbody id="scenarios"></tbody>
+              </table>
+            </div>
+          </details>
+          <p class="metrics-note">SLO violations count windows that miss an objective. Frontend p95 is the latency at or below which 95% of frontend responses fall. The table shows the average reported p95. The resource and unsafe-action measures are simulation proxies. The simulated latency excludes model API time.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap replay" id="replay" aria-labelledby="replay-heading">
+      <div>
+        <p class="eyebrow">Reproducibility</p>
+        <h2 id="replay-heading">Replay the recorded comparison</h2>
+        <p>Cached model decisions let you rerun the same comparison without an API key. The replay checks every required decision and stops if a response is missing.</p>
+        <p><a href="results.json" class="text-link">Open the results data <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <div class="replay-card">
+        <h3>From the code directory</h3>
+        <p>Use CPython 3.13.5 and PyYAML 6.0.2.</p>
+        <pre tabindex="0" aria-label="Offline replay commands"><code id="replay-command">PYTHONHASHSEED=6 python3 api_run.py --provider gemini --model gemini-3.1-flash-lite --seeds 25 --max-calls 0 --output replay.csv
+python3 summarize.py replay.csv</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p><strong>AEGIS</strong><br>Hardik Chawla and Navyansh Kothari</p>
+      <a href="#main">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
