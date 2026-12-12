@@ -30,7 +30,7 @@
           <p class="lead">When cloud and edge services fail or slow down, an automated controller has to act quickly. A recovery action can still be too costly, affect too many services, or rely on stale data. AEGIS checks those limits before acting and verifies what happened afterward.</p>
           <div class="hero-links">
             <a class="button" href="#results">See the results <span aria-hidden="true">↓</span></a>
-            <a class="hero-link" href="#method">See how it works</a>
+            <a class="hero-link" href="#planner-results">See the LLM planner results</a>
           </div>
         </div>
         <div class="hero-chart">
@@ -63,7 +63,7 @@
 
       <div class="trace">
         <div>
-          <p class="eyebrow">Recorded simulation trace · S9, seed 0</p>
+          <p class="eyebrow">Main study trace · S9, seed 0</p>
           <h3>One action was held. A later action was rolled back.</h3>
           <p>This trace shows the rule-based controller reacting to measured outcomes during an injected planner error.</p>
         </div>
@@ -100,12 +100,52 @@
           </div>
           <p class="finding">AEGIS missed fewer service objectives overall. Threshold control recorded lower frontend tail latency.</p>
         </article>
-        <article class="result-card" aria-labelledby="paired-heading">
+        <article class="result-card" id="planner-results" aria-labelledby="planner-results-heading">
           <div class="card-heading">
-            <p class="eyebrow">Paired Gemini comparison</p>
+            <p class="eyebrow">Tool-calling planner experiment</p>
+            <h3 id="planner-results-heading">Heuristic and LLM planners, with the policy gate on and off</h3>
+            <p>The LLM (Gemini 3.1 Flash-Lite) reads the current incident and proposes recovery actions from a fixed catalog through a structured tool call. The simulator checks each proposal against the action schema before scoring it. All four arms keep the same schema checks, scoring, verification and rollback.</p>
+            <p>All arms can plan every 80 simulated seconds when an incident is present. The control loop runs every 10 simulated seconds.</p>
+            <p class="scope">36 trials · 9 scenarios · 1 matched seed per scenario · 4 arms</p>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Four-arm planner experiment results">
+            <table class="planner-table">
+              <caption class="visually-hidden">Service outcomes and policy audit across the four planner arms</caption>
+              <thead>
+                <tr><th scope="col">Planner and gate</th><th scope="col">SLO violation rate</th><th scope="col">Mean frontend p95</th><th scope="col">Executions the gate would withhold</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Heuristic, gate on</th><td>31.17%</td><td>699.88 ms</td><td>0 / 108</td></tr>
+                <tr><th scope="row">Heuristic, gate off</th><td>30.67%</td><td>578.34 ms</td><td>2 / 108</td></tr>
+                <tr><th scope="row">LLM, gate on</th><td>55.05%</td><td>1,268.82 ms</td><td>0 / 85</td></tr>
+                <tr><th scope="row">LLM, gate off</th><td>55.05%</td><td>903.42 ms</td><td>30 / 144</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="finding">Both gated arms executed only actions the reference policy authorized for automation. The gated arms had higher frontend tail latency, and the LLM arms missed more service objectives than the heuristic arms.</p>
+          <p class="metrics-note">Each scenario has equal weight in the SLO and latency averages. The last column uses the same reference policy in all arms and compares executions it would withhold with all executions in that arm. These results describe one simulated seed per scenario.</p>
+          <div class="planner-notes">
+            <div>
+              <h4>Schema checks</h4>
+              <p>The simulator rejected 48 of 355 LLM proposals across all planning cycles, including reused responses. Across the 72 distinct responses, it rejected 21 of 138 proposals.</p>
+            </div>
+            <div>
+              <h4>What happened in S9</h4>
+              <p>We kept the load burst and removed the injected planner error. At 480 simulated seconds, the gated arm rejected three model scale-up proposals that omitted the replica increment. The ungated arm executed two valid scale-ups for cart and checkout. Both failed verification and were rolled back.</p>
+            </div>
+            <div>
+              <h4>Model response time and cost</h4>
+              <p>Across 72 distinct recorded LLM decisions, median response time was 2.4 seconds and p95 was 19.4 seconds, including retries. Seven took over 10 seconds. The simulator pauses for the API. At standard token prices, the estimated cost without reusing responses was about US$0.000020 per 10-second simulated cycle, including idle cycles.</p>
+            </div>
+          </div>
+          <p class="planner-links"><a href="https://github.com/navyansh1/aegis-cloud-edge/blob/main/results/agentic_factorial.csv">Open the 36-trial results CSV</a><a href="#planner-replay">Replay the planner experiment</a></p>
+        </article>
+        <article class="result-card" id="ranking-results" aria-labelledby="paired-heading">
+          <div class="card-heading">
+            <p class="eyebrow">Earlier experiment · Ranking only</p>
             <h3 id="paired-heading">What happens when only action selection changes?</h3>
             <p>Gemini 3.1 Flash-Lite picked from actions that had already passed the gate. Both versions used the same simulation, action catalog, eligibility rules, verification, and rollback.</p>
-            <p id="paired-scope" class="scope" aria-live="polite">Loading verified run counts…</p>
+            <p id="paired-scope" class="scope" aria-live="polite">225 matched pairs · 9 scenarios · 25 matched seeds per scenario</p>
           </div>
           <p class="load-note" id="load-note" hidden>Use the <a href="results.json">results JSON</a> to view the comparison data.</p>
           <noscript><p class="load-note">The tables use JavaScript. You can open the <a href="results.json">results JSON</a> directly.</p></noscript>
@@ -136,17 +176,26 @@
     </section>
 
     <section class="section wrap replay" id="replay" aria-labelledby="replay-heading">
-      <div>
+      <div class="replay-intro">
         <p class="eyebrow">Reproducibility</p>
-        <h2 id="replay-heading">Replay the recorded comparison</h2>
+        <h2 id="replay-heading">Replay the recorded experiments</h2>
         <p>Cached model decisions let you rerun the same comparison without an API key. The replay checks every required decision and stops if a response is missing.</p>
-        <p><a href="results.json" class="text-link">Open the results data <span aria-hidden="true">↗</span></a></p>
+        <p><a href="https://github.com/navyansh1/aegis-cloud-edge#readme">Setup and replay details in the repository README <span aria-hidden="true">↗</span></a></p>
       </div>
-      <div class="replay-card">
-        <h3>From the code directory</h3>
+      <div class="replay-card" id="planner-replay">
+        <h3>Tool-calling planner</h3>
+        <p>Run from the repository root with CPython 3.13.5 and PyYAML 6.0.2. The cache has the recorded tool responses.</p>
+        <pre tabindex="0" aria-label="Offline tool-calling planner replay command"><code>PYTHONHASHSEED=6 python3 agentic_compare.py \
+  --seeds 1 --workers 1 --planning-seconds 80 --max-calls 0 \
+  --cache-dir decisions/agentic_proposals \
+  --input-usd-per-million 0.25 --output-usd-per-million 1.50 \
+  --output replay.csv --trace-dir replay_traces</code></pre>
+      </div>
+      <div class="replay-card ranking-replay">
+        <h3>Earlier ranking experiment</h3>
         <p>Use CPython 3.13.5 and PyYAML 6.0.2.</p>
-        <pre tabindex="0" aria-label="Offline replay commands"><code id="replay-command">PYTHONHASHSEED=6 python3 api_run.py --provider gemini --model gemini-3.1-flash-lite --seeds 25 --max-calls 0 --output replay.csv
-python3 summarize.py replay.csv</code></pre>
+        <pre tabindex="0" aria-label="Offline ranking replay commands"><code id="replay-command">PYTHONHASHSEED=6 python3 api_run.py --provider gemini --model gemini-3.1-flash-lite --seeds 25 --max-calls 0 --output ranking-replay.csv
+python3 summarize.py ranking-replay.csv</code></pre>
       </div>
     </section>
   </main>

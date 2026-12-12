@@ -62,7 +62,7 @@ function render(data) {
     show('scenario-detail');
   }
   setText('replay-command', 'PYTHONHASHSEED=6 python3 api_run.py --provider gemini --model gemini-3.1-flash-lite --seeds ' +
-    scope.seedsPerScenario + ' --max-calls 0 --output replay.csv\npython3 summarize.py replay.csv');
+    scope.seedsPerScenario + ' --max-calls 0 --output ranking-replay.csv\npython3 summarize.py ranking-replay.csv');
 }
 
 fetch('results.json')

@@ -70,9 +70,16 @@ tbody th{font-weight:650;min-width:10rem}
 .finding,.metrics-note,.load-note{margin:.95rem clamp(1rem,3vw,1.65rem)}
 .finding{font-weight:650}
 .metrics-note{color:var(--muted);font-size:.9rem}
+.planner-table thead th{white-space:normal;vertical-align:bottom}
+.planner-table tbody th{min-width:0}
+.planner-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,3vw,1.65rem);margin:1.2rem clamp(1rem,3vw,1.65rem) 0;padding-top:1.1rem;border-top:1px solid var(--border)}
+.planner-notes h4{margin:0 0 .3rem;font-size:1rem}
+.planner-notes p{margin:0;color:var(--muted);font-size:.9rem}
+.planner-links{display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;margin:1.2rem clamp(1rem,3vw,1.65rem);font-weight:650}
 details{margin-top:1rem;border-top:1px solid var(--border)}
 summary{padding:.75rem clamp(1rem,3vw,1.65rem);font-weight:650;color:var(--teal)}
 .replay{display:grid;align-items:start;grid-template-columns:1fr 1.22fr;gap:1.75rem 3rem}
+.replay-intro{grid-row:span 2}
 .replay-card{overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);background:#fff;padding:clamp(1rem,3vw,1.6rem)}
 .replay-card p{margin-bottom:.75rem;font-size:.9rem}
 pre{overflow:auto;padding:1rem;margin:0;background:var(--dark);color:#f1fff9;border-radius:.5rem;line-height:1.55}
@@ -82,6 +89,7 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.82rem
 .footer p{margin:0}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 [hidden]{display:none!important}
-@media (max-width:850px){.hero-grid,.trace,.replay{grid-template-columns:1fr}.hero-grid{gap:2rem}.hero-chart{max-width:36rem}.steps{grid-template-columns:repeat(2,1fr)}h1{max-width:13ch}}
+@media (max-width:850px){.hero-grid,.trace,.replay{grid-template-columns:1fr}.hero-grid{gap:2rem}.hero-chart{max-width:36rem}.steps{grid-template-columns:repeat(2,1fr)}.replay-intro{grid-row:auto}h1{max-width:13ch}}
+@media (max-width:640px){.planner-notes{grid-template-columns:1fr}.planner-table th,.planner-table td{padding:.6rem .42rem}.planner-table th:first-child{padding-left:.75rem}}
 @media (max-width:440px){.wrap{width:calc(100% - 1.5rem)}.top-inner{min-height:3.7rem}.steps{grid-template-columns:1fr}.steps li{padding:1rem}.step-number{margin-bottom:.4rem}.timeline li{grid-template-columns:3rem 1fr;gap:.6rem}.top nav{gap:.65rem;font-size:.9rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

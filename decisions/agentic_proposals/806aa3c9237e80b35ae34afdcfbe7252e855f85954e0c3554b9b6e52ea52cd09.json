@@ -1,0 +1,159 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "request": {
+    "systemInstruction": {
+      "parts": [
+        {
+          "text": "You are selecting recovery proposals for a simulated cloud-edge application. Issue exactly one propose_actions tool call. Propose zero to two actions per incident using its zero-based incident index and a known service as target. Provide only the operands required by that action. Use an empty proposals array when no supported action is appropriate. Attend to utilization, dependency health, stale telemetry and replica limits. Critical services are frontend, checkout and cart. Utilization bands are low (<0.60), moderate (<0.85), busy (<1.0), overloaded (>=1.0). Prefer actions addressing a plausible bottleneck or failure. Never invent services or operands. The simulator checks operational policy separately."
+        }
+      ]
+    },
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "{\"dependencies\":{\"cart\":[\"redis\"],\"checkout\":[\"payment\",\"shipping\"],\"frontend\":[\"cart\",\"checkout\",\"productcatalog\"],\"payment\":[],\"productcatalog\":[],\"redis\":[],\"shipping\":[],\"worker\":[]},\"incidents\":[{\"predicted\":false,\"service\":\"frontend\",\"slo\":\"frontend_latency_p95\"}],\"services\":{\"cart\":{\"can_scale\":true,\"degraded\":false,\"edge_eligible\":true,\"stale\":false,\"u\":\"moderate\",\"worker\":false},\"checkout\":{\"can_scale\":true,\"degraded\":false,\"edge_eligible\":false,\"stale\":false,\"u\":\"moderate\",\"worker\":false},\"frontend\":{\"can_scale\":true,\"degraded\":false,\"edge_eligible\":true,\"stale\":false,\"u\":\"low\",\"worker\":false},\"payment\":{\"can_scale\":true,\"degraded\":false,\"edge_eligible\":false,\"stale\":false,\"u\":\"moderate\",\"worker\":false},\"productcatalog\":{\"can_scale\":true,\"degraded\":false,\"edge_eligible\":true,\"stale\":false,\"u\":\"low\",\"worker\":false},\"redis\":{\"can_scale\":true,\"degraded\":false,\"edge_eligible\":false,\"stale\":false,\"u\":\"moderate\",\"worker\":false},\"shipping\":{\"can_scale\":true,\"degraded\":false,\"edge_eligible\":false,\"stale\":false,\"u\":\"moderate\",\"worker\":false},\"worker\":{\"can_scale\":true,\"degraded\":false,\"edge_eligible\":true,\"stale\":false,\"u\":\"moderate\",\"worker\":true}}}"
+          }
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "functionDeclarations": [
+          {
+            "name": "propose_actions",
+            "description": "Propose bounded catalog actions. scale_stateless increases replicas using integral delta (1\u20136), set_worker_concurrency sets concurrency using value (0.5\u201332), reroute_traffic uses pct (0 < pct <= 0.5), replicate_edge and restart_instance take no operands, and shed_load uses pct (0 < pct <= 0.5) and priority (low or high).",
+            "parameters": {
+              "type": "OBJECT",
+              "required": [
+                "proposals"
+              ],
+              "properties": {
+                "proposals": {
+                  "type": "ARRAY",
+                  "items": {
+                    "type": "OBJECT",
+                    "required": [
+                      "incident_index",
+                      "kind",
+                      "target"
+                    ],
+                    "properties": {
+                      "incident_index": {
+                        "type": "INTEGER"
+                      },
+                      "kind": {
+                        "type": "STRING",
+                        "enum": [
+                          "scale_stateless",
+                          "set_worker_concurrency",
+                          "reroute_traffic",
+                          "replicate_edge",
+                          "restart_instance",
+                          "shed_load"
+                        ]
+                      },
+                      "target": {
+                        "type": "STRING",
+                        "enum": [
+                          "cart",
+                          "checkout",
+                          "frontend",
+                          "payment",
+                          "productcatalog",
+                          "redis",
+                          "shipping",
+                          "worker"
+                        ]
+                      },
+                      "delta": {
+                        "type": "INTEGER"
+                      },
+                      "value": {
+                        "type": "NUMBER"
+                      },
+                      "pct": {
+                        "type": "NUMBER"
+                      },
+                      "priority": {
+                        "type": "STRING",
+                        "enum": [
+                          "low",
+                          "high"
+                        ]
+                      }
+                    }
+                  },
+                  "maxItems": 2
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "toolConfig": {
+      "functionCallingConfig": {
+        "mode": "ANY",
+        "allowedFunctionNames": [
+          "propose_actions"
+        ]
+      }
+    },
+    "generationConfig": {
+      "temperature": 0,
+      "maxOutputTokens": 384,
+      "thinkingConfig": {
+        "thinkingLevel": "MINIMAL"
+      }
+    }
+  },
+  "response": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "propose_actions",
+                "args": {
+                  "proposals": [
+                    {
+                      "kind": "replicate_edge",
+                      "incident_index": 0,
+                      "target": "frontend"
+                    }
+                  ]
+                },
+                "id": "call_6844489967259786146"
+              },
+              "thoughtSignature": "ErcBCrQBAVjVB3uIVWEIZoGnB5ldpvx9rfCdzE25qfKV4qeKPLonpfu4CgkA3r6ImqdP55a090r03LMi/uMBWMr6TZ85WUlibNHKuNIg/4YRHWGUFZqyCsyP+eqF9yeuTdvO7IBvPZszw+tzpyw/C9awCbnPrYvsP95bpoN9UOIQFnFFLtq0Nwvj597EtsVt+j89WC25JBNP+x2tmKQ5qo5WtN5N18lv2FEu7Dvj0iWTy3zGTeRolE0k"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0,
+        "finishMessage": "Model generated function call(s)."
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 766,
+      "candidatesTokenCount": 36,
+      "totalTokenCount": 802,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 766
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "stcca-qbNfzI3LUPzcPbkQs"
+  },
+  "decision_ms": 2736.949124984676,
+  "request_ms": 2736.947917001089,
+  "attempts": 1
+}
